@@ -12,12 +12,11 @@ import jakarta.validation.constraints.Size;
 /// 
 /// **Attributes:**
 /// 
+/// @param id : project id
 /// @param name : the name of the project
+/// @param status : project status @see {@link ProjectStatus}
 /// 
-/// 
-/// 
-/// 
-public record Project(
+public record ProjectResponse(
 		@Schema(name="id", example="33a85f64-5717-4562-b3fc-2c963f66afa6")
 		@NotNull UUID id, 
 		
@@ -29,7 +28,7 @@ public record Project(
 		ProjectStatus status
 		) {
 	
-	public Project(String name, ProjectStatus status) {
+	public ProjectResponse(String name, ProjectStatus status) {
 		this(UUID.randomUUID(), name, status);
 	}
 }
